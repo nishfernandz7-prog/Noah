@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+</head>
+
+<body>
+
+<h2>Quiz Admin</h2>
+
+<input id="question" placeholder="Question">
+
+<input id="a" placeholder="Option A">
+<input id="b" placeholder="Option B">
+<input id="c" placeholder="Option C">
+<input id="d" placeholder="Option D">
+
+<button onclick="addQuestion()">Add Question</button>
+
+<script>
+
+let questions = JSON.parse(localStorage.getItem("questions")) || []
+
+function addQuestion(){
+
+let q = {
+question:document.getElementById("question").value,
+a:document.getElementById("a").value,
+b:document.getElementById("b").value,
+c:document.getElementById("c").value,
+d:document.getElementById("d").value
+}
+
+questions.push(q)
+
+localStorage.setItem("questions",JSON.stringify(questions))
+
+alert("Question Added")
+
+}
+
+</script>
+
+</body>
+</html>
